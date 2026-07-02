@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if user.role == 'lecturer' %}
+<div class="card">
+  <h2>Send Feedback Message</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Student</label>
+    <select name="recipient_id" required>{% for s in students %}<option value="{{ s.id }}">{{ s.full_name }} ({{ s.username }})</option>{% endfor %}</select>
+    <label>Subject</label><input name="subject" maxlength="120" required>
+    <label>Message</label><textarea name="body" rows="5" maxlength="2000" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+{% endif %}
+<div class="card">
+  <h2>Messages</h2>
+  {% for m in inbox %}
+    <div class="message"><b>{{ m.subject }}</b><br><span class="small">From: {{ m.sender_name }} | {{ m.created_at }}</span><p>{{ m.body }}</p></div>
+  {% else %}<p>No messages yet.</p>{% endfor %}
+</div>
+{% endblock %}

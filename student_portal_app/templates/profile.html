@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Profile</h2>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Full name</label><input name="full_name" value="{{ user.full_name }}" required>
+    <label>Email</label><input name="email" value="{{ user.email }}" required>
+    <label>Phone</label><input name="phone" value="{{ user.phone }}">
+    <label>Current password required for re-authentication</label><input type="password" name="current_password" required>
+    <button type="submit">Update Profile</button>
+  </form>
+</div>
+{% endblock %}

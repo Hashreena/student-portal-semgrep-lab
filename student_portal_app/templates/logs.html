@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Audit Logs</h2>
+  <table><tr><th>Time</th><th>Severity</th><th>Event</th><th>User</th><th>IP</th><th>Message</th></tr>
+  {% for l in logs %}
+    <tr><td>{{ l.created_at }}</td><td>{{ l.severity }}</td><td>{{ l.event_type }}</td><td>{{ l.username or '-' }}</td><td>{{ l.ip }}</td><td>{{ l.message }}</td></tr>
+  {% endfor %}</table>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h1>Secure Student Portal</h1>
+  <p>This sample portal includes secure login, lecturer/student role access, assignment upload and download, messaging, profile update, and audit logging.</p>
+  <div class="warning">
+    Demo accounts:<br>
+    Student: <b>student1</b> / <b>Student@123</b><br>
+    Lecturer: <b>lecturer1</b> / <b>Lecturer@123</b><br>
+    Admin: <b>admin1</b> / <b>Admin@12345</b>
+  </div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Authentication</h3><p>Password hashing, generic login error, throttling, and secure session settings.</p></div>
+  <div class="card"><h3>Authorization</h3><p>Students and lecturers can only access their allowed pages and records.</p></div>
+  <div class="card"><h3>Auditability</h3><p>Login, upload, download, messaging, profile update, and denied access events are logged.</p></div>
+</div>
+{% endblock %}
